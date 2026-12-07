@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szabályok</title>
+    <script src="../JSON/urlap.js"></script>
+    <link rel="icon" href="../kepek/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <img src="../kepek/logo.png" alt="">
+        <nav class="navigation">
+            <a href="index.html">Hírek</a>
+            <a href="csapatok.html">Csapatok</a>
+            <a href="versenyzok.html">Bajnokság</a>            
+            <a id="aktív" href="szabalyvaltozas.html">F1 2027</a>
+        </nav>
+    </header>
+    <div id="futureform">
+        <main id="next">
+            <article>
+                <h1>2027: A Forma–1 következő fejezete</h1>
+
+                <div class="tech-flex">
+
+                    <div class="tech-card">
+                        <img src="../kepek/2027/tav.jpg" alt="Versenytáv változása">
+                        <h3>Rövidebb versenytáv</h3>
+                        <p>
+                            A nagydíjak általános versenytávjának alapértéke
+                            305 km-ről 290 km-re csökken. Ez versenypályától
+                            függően általában 2-3 körrel rövidebb futamokat
+                            eredményez. Monaco továbbra is kivételt képez.
+                        </p>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="../kepek/2027/hibrid.jpg" alt="Hibrid erőforrás">
+                        <h3>Erősebb benzinmotorok</h3>
+                        <p>
+                            A belső égésű motorok nagyobb szerepet kapnak.
+                            Az üzemanyag maximális energiaárama 3000 MJ/h-ról
+                            3150 MJ/h-ra emelkedik, ami lehetővé teszi a
+                            benzinmotorok teljesítményének növelését.
+                        </p>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="../kepek/2027/test.webp" alt="Szezon előtti tesztelés">
+                        <h3>Új tesztelési rendszer</h3>
+                        <p>
+                            A csapatok 2027-ben egy négynapos közös teszten
+                            készülhetnek fel a világbajnokságra. A február
+                            24. és 27. között megrendezett bahreini teszt
+                            lehetőséget biztosít az autók fejlesztésére
+                            és beállítására.
+                        </p>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="../kepek/2027/elektro.jpg" alt="Elektromos rásegítés">
+                        <h3>Módosított elektromos hajtás</h3>
+                        <p>
+                            <strong>Normál üzemmód:</strong> legfeljebb
+                            300 kW elektromos rásegítés.<br>
+                            <strong>Előzési üzemmód:</strong> akár 350 kW
+                            elektromos teljesítmény az előzések
+                            megkönnyítése érdekében.
+                        </p>
+                    </div>
+
+                    <div class="tech-card">
+                        <img src="../kepek/2027/futam.jpg" alt="Futam megszakítása">
+                        <h3>Rugalmasabb időkorlátok</h3>
+                        <p>
+                            Megszűnik a megszakításokat is magában foglaló
+                            háromórás időkorlát. Helyette előre meghatározott
+                            befejezési időpontot alkalmaznak, miközben a
+                            tényleges versenyzés kétórás korlátja megmarad.
+                        </p>
+                    </div>
+
+                </div>
+            </article>
+        </main>
+
+        <aside>
+            <section id="velemeny-szekcio">
+                <h2>Mi a véleményed a 2027-es szabályokról?</h2>
+
+                <form action="https://httpbin.org/post" method="POST"
+                    id="surveyForm" novalidate>
+
+                    <label for="nev">Név</label>
+                    <input type="text" id="nev" name="nev"
+                        placeholder="Pl.: Példa Pista">
+
+                    <label for="email">E-mail cím:</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="minta@f1.com">
+
+                    <label for="kedvenc-ujitas">
+                        Melyik szabályváltozás tetszik a legjobban?
+                    </label>
+
+                    <select id="kedvenc-ujitas" name="kedvenc_ujitas">
+                        <option value="">-- Válassz egyet --</option>
+                        <option value="rovidebb_futam">
+                            Rövidebb versenytáv
+                        </option>
+                        <option value="erosebb_motor">
+                            Erősebb benzinmotorok
+                        </option>
+                        <option value="teszteles">
+                            Új tesztelési rendszer
+                        </option>
+                        <option value="elektromos_hajtas">
+                            Módosított elektromos hajtás
+                        </option>
+                        <option value="idokorlat">
+                            Rugalmasabb időkorlátok
+                        </option>
+                    </select>
+
+                    <label>
+                        Szerinted izgalmasabb lesz a 2027-es szezon?
+                    </label>
+
+                    <div class="radio-group">
+                        <label class="radio-inline">
+                            <input type="radio" name="izgalmas"
+                                value="igen" checked> Igen
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="izgalmas"
+                                value="nem"> Nem
+                        </label>
+                    </div>
+
+                    <label for="ertekeles">
+                        Egy 10-es skálán milyenre értékelnéd az új szabálycsomagot?
+                    </label>
+
+                    <div class="range-container">
+                        <input type="range" id="ertekeles"
+                            name="ertekeles" min="1" max="10" value="5"
+                            oninput="this.nextElementSibling.value = this.value">
+                        <output>5</output>
+                    </div>
+
+                    <label for="velemeny">
+                        Változtatnál még valamit a szabályokon? Írd meg!
+                    </label>
+
+                    <textarea id="velemeny" name="velemeny" rows="4"
+                            placeholder="Ide írhatod a véleményed..."></textarea>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="adatkezeles"
+                            name="adatkezeles">
+                        Elolvastam az adatkezelési tájékozatót.
+                    </label>
+
+                    <button type="submit" id="form-submit">
+                        Küldés
+                    </button>
+
+                </form>
+            </section>
+        </aside>
+    </div>
+    <footer>
+        <p class="lablec">Formula 1 2026</p>
+    </footer>
+</body>
+</html>

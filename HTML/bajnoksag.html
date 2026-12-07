@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajnokság</title>
+    <link rel="icon" href="../kepek/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <script src="../JSON/versenyzok.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="../kepek/logo.png" alt="">
+        <nav class="navigation">
+            <a href="index.html">Hírek</a>
+            <a href="csapatok.html">Csapatok</a>
+            <a id="aktív" href="bajnoksag.html">Bajnokság</a>            
+            <a href="2027.html">F1 2027</a>
+        </nav>
+    </header>
+    <main class="tartalom">
+        <h1 id="cardtitle">2026-os Világbajnokság állása</h1>
+        <div id="racers"><!-- Kártyák betöltése --></div>
+        <section id="update-panel">
+            <h2>Aktualizájuk a weboldalt!</h2>
+            <div class="switch-container">
+                <span>Sprint</span>
+                <label class="switch">
+                    <input type="checkbox" id="raceTypeToggle" checked> <span class="slider"></span>
+                </label>
+                <span>Nagydíj</span>
+            </div>
+
+            <div class="input-group">
+                <label for="driverSelect">Válassz versenyzőt:</label>
+                <select id="driverSelect"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="positionInput">Helyezés?</label>
+                <input type="number" id="positionInput" min="1" max="22" placeholder="Pl.: 3">
+            </div>
+
+            <button id="update-btn" onclick="updateDriverStats()">Frissítés</button>
+        </section>
+    </main>
+    <footer>
+        <p class="lablec">Formula 1 2026</p>
+    </footer>
+</body>
+</html>
+

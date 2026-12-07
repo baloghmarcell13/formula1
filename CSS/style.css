@@ -1,0 +1,579 @@
+/* Közös színek és méretek */
+:root {
+    --piros: #d81829;
+    --sotet-piros: #ad1020;
+    --grafit: #171b24;
+    --szoveg: #212733;
+    --vonal: #d3d8e0;
+    --panel: rgba(244, 246, 249, 0.94);
+    --arnyek: 0 5px 16px rgba(14, 20, 33, 0.09);
+    --hely: clamp(12px, 2vw, 28px);
+    --szelesseg: 1440px;
+}
+
+html {
+    box-sizing: border-box;
+    scroll-padding-top: 110px;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--grafit);
+    background-image: linear-gradient(#10141d59, #10141d8c), url("../kepek/hatter.jpg");
+    background-position: center 75%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--szoveg);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    font-family: "Zalando Sans", "Inter", Arial, sans-serif;
+    color: var(--grafit);
+    line-height: 1.18;
+    text-align: left;
+    overflow-wrap: anywhere;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    flex-basis: 100%;
+    width: 100%;
+    font-size: clamp(1.65rem, 3vw, 2.45rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* Két ferde piros sáv jelöli az oldalcímeket. */
+h1::before {
+    content: "";
+    display: inline-block;
+    width: 0.16em;
+    height: 0.74em;
+    margin: 0 0.52em 0 0.12em;
+    background: var(--piros);
+    box-shadow: 0.25em 0 var(--piros);
+    transform: skewX(-18deg);
+}
+
+h2 {
+    font-size: clamp(1.22rem, 2vw, 1.65rem);
+    font-weight: 750;
+}
+
+button, input, select, textarea { font: inherit; }
+a { color: var(--sotet-piros); }
+:focus-visible {
+    outline: 3px solid #2785eb;
+    outline-offset: 3px;
+}
+
+/* Fejléc és navigáció */
+header {
+    position: relative;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 14px max(var(--hely), calc((100% - var(--szelesseg)) / 2));
+    background-color: #12151d;
+    background-image: linear-gradient(90deg, #0b10183d, #0b1018de), url("../kepek/fejlec.png");
+    background-size: cover;
+    background-position: right center;
+    border-bottom: 3px solid var(--piros);
+    box-shadow: 0 4px 18px #080b1040;
+}
+
+header img {
+    display: block;
+    width: 165px;
+    max-height: 64px;
+    object-fit: contain;
+}
+
+header nav, .navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+header nav a, .navigation a {
+    display: block;
+    padding: 10px clamp(12px, 1.65vw, 26px);
+    border-radius: 6px 6px 0 0;
+    color: white;
+    font-size: clamp(0.96rem, 1.35vw, 1.15rem);
+    font-weight: 650;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    background-color: #12172080;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+header nav a:hover, .navigation a:hover {
+    background-color: #363e4d;
+    box-shadow: inset 0 -3px #ff6570;
+}
+
+#aktív, #aktiv, .navigation [aria-current="page"] {
+    color: white;
+    background-color: var(--piros);
+    box-shadow: inset 0 -3px #990f1d;
+}
+
+.lablec {
+    padding: 22px var(--hely);
+    color: #f5f6fb;
+    background-color: #11151e;
+    text-align: center;
+    border-top: 3px solid var(--piros);
+}
+.lablec a, .lablec p { color: inherit; }
+
+/* Világos tartalomfelület a háttérkép előtt */
+.tartalom, #next {
+    min-width: 0;
+    padding: var(--hely);
+    border: 1px solid #ffffff99;
+    border-radius: 12px;
+    background-color: var(--panel);
+    box-shadow: 0 10px 30px #070a1133;
+}
+
+.tartalom, #futureform, .sidetoside {
+    max-width: var(--szelesseg);
+    width: calc(100% - 2 * var(--hely));
+    margin: var(--hely) auto;
+}
+
+.sidetoside {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hely);
+}
+
+.sidetoside > main, .sidetoside > .tartalom {
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    width: auto;
+}
+
+.tartalom article, #cikkek article, #csapatok article, #racers section, .tech-card {
+    min-width: 0;
+    background-color: #fff;
+    border: 1px solid var(--vonal);
+    border-radius: 6px 18px 6px 6px;
+    box-shadow: var(--arnyek);
+    overflow-wrap: anywhere;
+}
+
+.tartalom article, #cikkek article { padding: clamp(16px, 2vw, 26px); }
+.tartalom h2 {
+    border-bottom: 1px solid var(--vonal);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+.tartalom p + p { margin-top: 0.75em; }
+
+/* Hírek és szerző */
+#cikkek article {
+    display: flow-root;
+    border-left: 4px solid var(--piros);
+    margin-bottom: 20px;
+}
+
+#cikkek article:last-child { margin-bottom: 0; }
+
+#cikkek img {
+    display: block;
+    float: right;
+    width: 40%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 0 12px 24px;
+    border-radius: 5px 14px 5px 5px;
+}
+
+#cikkek p { line-height: 1.72; }
+
+/* Csapatok */
+#csapatok {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#csapatok > :not(article) { grid-column: 1 / -1; }
+#csapatok > h1 { margin-bottom: 0; }
+#csapatok article {
+    position: relative;
+    padding: 20px;
+    border-top: 3px solid var(--grafit);
+}
+#csapatok h2 {
+    min-height: max(65px, 3.54em + 12px);
+    padding-right: 76px;
+    font-size: clamp(1.18rem, 1.65vw, 1.45rem);
+}
+#csapatok img {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 65px;
+    height: 52px;
+    object-fit: contain;
+}
+
+/* Versenyzők és eredmények */
+#cardtitle { text-align: center; }
+
+#racers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+    gap: 20px;
+}
+
+#racers section, .tech-card, #csapatok article {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+#racers section {
+    overflow: hidden;
+    padding: 16px;
+    border-top: 3px solid var(--piros);
+    text-align: left;
+}
+
+#racers section img {
+    display: block;
+    width: 100%;
+    height: clamp(180px, 16vw, 245px);
+    object-fit: contain;
+    object-position: center bottom;
+    background: linear-gradient(120deg, #f5f6f9 64%, #e6eaf0 64% 73%, #eff1f5 73%);
+    border-radius: 4px 12px 4px 4px;
+    margin-bottom: 14px;
+}
+
+#racers section h2 {
+    text-align: center;
+    font-size: 1.38rem;
+    margin-bottom: 10px;
+}
+
+#racers section ul { list-style: none; }
+#racers section li {
+    font-variant-numeric: tabular-nums;
+    padding: 5px 0;
+}
+#racers section li + li { border-top: 1px solid #e6e9ee; }
+#racers section li p { margin: 0; }
+#racers section li strong { color: #151a24; }
+
+@media (hover: hover) {
+    #racers section:hover, .tech-card:hover, #csapatok article:hover {
+        transform: translateY(-3px);
+        border-top-color: var(--piros);
+        box-shadow: 0 9px 22px #10182824;
+    }
+}
+
+/* A szabályok és a kérdőív */
+#futureform {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr);
+    align-items: start;
+    gap: var(--hely);
+}
+#futureform > aside { min-width: 0; }
+#next h2 {
+    margin: 0 0 20px;
+    font-size: 1.15rem;
+    font-weight: 550;
+}
+
+.tech-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.tech-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 300px;
+    max-width: 460px;
+    overflow: hidden;
+}
+
+.tech-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 3px solid var(--piros);
+}
+.tech-card img[src$="RedFlag.jpg" i] { object-position: center 25%; }
+
+.tech-card h3 {
+    font-size: 1.25rem;
+    font-weight: 750;
+    margin: 17px 18px 9px;
+}
+
+.tech-card p {
+    margin: 0 18px 20px;
+    color: #394354;
+    line-height: 1.6;
+}
+
+/* A két űrlap közös megjelenése */
+#update-panel, #velemeny-szekcio {
+    padding: clamp(16px, 2vw, 28px);
+    background-color: var(--grafit);
+    color: #f5f7fb;
+    border-top: 4px solid var(--piros);
+    border-radius: 6px 18px 6px 6px;
+    box-shadow: 0 8px 22px #0003;
+}
+
+#update-panel {
+    max-width: 610px;
+    margin: 28px auto 0;
+    text-align: center;
+}
+
+#update-panel h2, #velemeny-szekcio h2 {
+    color: white;
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #465062;
+}
+
+#update-panel h2 { text-align: center; }
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 15px auto;
+    max-width: 410px;
+    text-align: left;
+}
+
+#velemeny-szekcio label, .input-group label {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#surveyForm > label {
+    margin: 16px 0 6px;
+}
+
+#velemeny-szekcio input[type="text"],
+#velemeny-szekcio input[type="email"],
+#velemeny-szekcio select, #velemeny-szekcio textarea,
+#update-panel select, #update-panel input[type="number"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #c7cfd9;
+    border-radius: 6px;
+    background-color: #f9fafc;
+    color: var(--grafit);
+    line-height: 1.4;
+    font-size: 16px;
+}
+
+#velemeny-szekcio textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+/* A JavaScript ezzel az osztállyal jelöli a hibás mezőket. */
+.input-error {
+    border-color: #f32c40 !important;
+    background-color: #ffeded !important;
+    box-shadow: 0 0 0 2px #ff5262;
+}
+
+#form-submit, #update-btn {
+    padding: 12px 26px;
+    margin-top: 16px;
+    background-color: var(--piros);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 0;
+    border-radius: 5px 12px 5px 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#form-submit { width: 100%; }
+#form-submit:hover, #update-btn:hover { background-color: var(--sotet-piros); }
+
+/* Sprint és nagydíj közötti kapcsoló */
+.switch-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 650;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 32px;
+}
+.switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+.slider {
+    position: absolute;
+    inset: 0;
+    background-color: #697588;
+    border-radius: 32px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.slider::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+.switch input:checked + .slider { background-color: var(--piros); }
+.switch input:checked + .slider::before { transform: translateX(24px); }
+.switch input:focus-visible + .slider { outline: 3px solid #80bbff; outline-offset: 3px; }
+
+/* Értékelés, rádiógombok és adatkezelés */
+.range-container, .radio-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.range-container input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    accent-color: #ff4051;
+    cursor: pointer;
+}
+
+.range-container output {
+    color: white;
+    background-color: #353e50;
+    border-radius: 5px;
+    min-width: 38px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+#velemeny-szekcio .radio-inline, #velemeny-szekcio .checkbox-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 450;
+    cursor: pointer;
+}
+#velemeny-szekcio input[type="radio"], #velemeny-szekcio input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    accent-color: var(--piros);
+    cursor: pointer;
+}
+
+/* Kisebb kijelzők */
+@media (min-width: 56em) {
+    header { position: sticky; top: 0; }
+}
+
+@media (max-width: 70em) {
+    #csapatok { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #csapatok h2 { min-height: 65px; }
+    #futureform { grid-template-columns: minmax(0, 1fr); }
+    #velemeny-szekcio { max-width: 640px; margin: 0 auto; }
+    #cikkek img { float: none; width: 100%; max-width: 640px; margin: 0 auto 16px; }
+}
+
+@media (max-width: 55.99em) {
+    html { scroll-padding-top: 12px; }
+    header { flex-direction: column; gap: 12px; }
+    header img { width: 145px; }
+    #creator { position: static; }
+    #racers section h2 { font-size: 1.25rem; }
+    .sidetoside #csapatok { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 45em) {
+    body { background-attachment: scroll; }
+    header nav, .navigation {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    header nav a, .navigation a {
+        border-radius: 5px;
+        padding: 11px 3px;
+        background-color: #252b38e6;
+    }
+    #creator { display: none; }
+    #csapatok { grid-template-columns: minmax(0, 1fr); }
+    #csapatok, #racers, .tech-flex { gap: 15px; }
+    #next h1, #cardtitle { text-align: left; }
+    .tech-card { max-width: 100%; }
+    .switch-container { gap: 8px; font-size: 0.94rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}
+
+@media (min-width: 70.01em) {
+    #futureform {
+        grid-template-columns: minmax(330px, 1fr) minmax(0, 2fr);
+    }
+
+    #futureform > aside {
+        order: -1;
+    }
+}

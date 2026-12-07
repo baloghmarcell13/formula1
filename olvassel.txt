@@ -1,0 +1,6 @@
+Készítette: Balogh Marcell RDGTVM
+URL:https://tothdanii.github.io/Formula1
+Téma: Formul1 legfrissebb híreinek és csapatainak bemutatása, a 2026-os verseny eredményei
+Font: https://fonts.google.com/specimen/Inter
+MI napló: ChatGPT -> A ChatGPT-t elsősorban szövegezésre és cikkek írására használtam, valamint a kalkulátorban és a validált űrlapelkészítésénél.
+A képeket különböző internetes forrásból válogattam, egyik sem saját kép.
